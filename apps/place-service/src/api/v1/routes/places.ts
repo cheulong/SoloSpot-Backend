@@ -1,18 +1,25 @@
 import express from "express";
 import { asyncHandler } from "../middleware/asyncHandler";
-import { createPlace, deletePlace, getPlaceById, getPlaces, updatePlace } from "../controllers/placeController";
+import { createPlaceController } from "../controllers/place.controller";
+import { validate } from "../middleware/validate";
+import {
+  insertPlaceSchema,
+} from "../db/schema/places.zod";
 
-const router = express.Router();
+export const createPlacesRouter = ({ placeService }: { placeService: any }) => {
+  const router = express.Router();
+  const controller = createPlaceController(placeService);
 
-router
-  .route("/")
-  .get(asyncHandler(getPlaces))
-  .post(asyncHandler(createPlace));
+  router
+    .route("/")
+    .get(asyncHandler(controller.getPlaces))
+    .post(validate(insertPlaceSchema), asyncHandler(controller.createPlace));
 
-router
-  .route("/:id")
-  .get(asyncHandler(getPlaceById))
-  .put(asyncHandler(updatePlace))
-  .delete(asyncHandler(deletePlace));
+  router
+    .route("/:id")
+    .get(asyncHandler(controller.getPlaceById))
+    .put(asyncHandler(controller.updatePlace))
+    .delete(controller.deletePlace);
 
-export default router;
+  return router;
+};

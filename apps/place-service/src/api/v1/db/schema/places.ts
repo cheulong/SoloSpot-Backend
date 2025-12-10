@@ -13,11 +13,3 @@ export const placeTable = pgTable("places", {
   name: varchar("name", { length: 255 }).notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
-
-export const users = pgTable('users', {
-  id: integer().generatedAlwaysAsIdentity().primaryKey(),
-  name: text().notNull(),
-  age: integer().notNull()
-});
-
-const userInsertSchema = createInsertSchema(users);

@@ -4,13 +4,15 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/server.ts",
+    "test":"bun run vitest"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/morgan": "^1.9.10",
+    "@types/supertest": "^6.0.3",
     "drizzle-kit": "^0.31.8",
     "tsx": "^4.21.0"
   },
@@ -27,7 +29,9 @@
     "helmet": "^8.1.0",
     "morgan": "^1.10.1",
     "pg": "^8.16.3",
+    "supertest": "^7.1.4",
     "uuid": "^13.0.0",
+    "vitest": "^4.0.15",
     "zod": "^4.1.13"
   }
 }
