@@ -7,26 +7,30 @@ import morgan from "morgan";
 import cors from "cors";
 import helmet from "helmet";
 import { createPlaceService } from "./api/v1/services/place.service";
+import { setCache } from "./api/v1/middleware/cache";
 
-export default function(db: any) {
-const app = express();
-app.use(express.json());
-app.use(morgan('dev'))
-app.use(helmet());
-app.use(cors({
-  origin: '*'
-}));
+export default function (db: any) {
+  const app = express();
+  app.use(setCache);
+  app.use(express.json());
+  app.use(morgan("dev"));
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: "*",
+    })
+  );
 
-app.get("/health", (req, res) => {
-  res.status(200).send("Place server is healthy.");
-});
+  app.get("/health", (req, res) => {
+    res.status(200).send("Place server is healthy.");
+  });
 
-const placeService = createPlaceService(db);
+  const placeService = createPlaceService(db);
 
-app.use("/places/v1", createPlacesRouter({placeService}));
+  app.use("/places/v1", createPlacesRouter({ placeService }));
 
-app.use(notFound);
-app.use(errorHandler);
+  app.use(notFound);
+  app.use(errorHandler);
 
-return app;
+  return app;
 }
