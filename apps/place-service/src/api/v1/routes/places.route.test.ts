@@ -14,7 +14,7 @@ const fakeDb = {
   delete: vi.fn().mockReturnThis(),
 };
 
-const app = makeApp(fakeDb);
+const app = makeApp(fakeDb, 5000);
 
 interface PlaceResponse {
   id: string | number;

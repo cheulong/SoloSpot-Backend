@@ -8,11 +8,12 @@ export const createPlaceController = (placeService: PlaceService) => ({
     const places = await placeService.getAllPlaces();
     res.status(200).json(places);
   },
-  
+
   // @desc Create a place
   // @route POST /places
   createPlace: async (req: any, res: any) => {
-    const newPlace = await placeService.createPlace(req.body);
+    const placeData = req.body;
+    const newPlace = await placeService.createPlace(placeData);
     res.status(201).json(newPlace);
   },
 
@@ -25,7 +26,7 @@ export const createPlaceController = (placeService: PlaceService) => ({
       return res.status(400).json({ message: "Invalid place id" });
     }
 
-      const place = await placeService.getPlaceById(id);
+    const place = await placeService.getPlaceById(id);
 
     if (!place) {
       return res.status(404).json({ message: "Place not found" });
@@ -36,24 +37,43 @@ export const createPlaceController = (placeService: PlaceService) => ({
   // @desc Update a place
   // @route PUT /places/:id
   updatePlace: async (req: any, res: any) => {
+    const { id } = req.params;
+
+    if (!isUuid(id)) {
+      return res.status(400).json({ message: "Invalid place id" });
+    }
     const newPlaceData = req.body;
-    const place = await placeService.updatePlaceById(req.params.id, newPlaceData);
+    const place = await placeService.updatePlaceById(
+      req.params.id,
+      newPlaceData
+    );
+    if (!place) {
+      return res.status(404).json({ message: "Place not found" });
+    }
     res.status(200).json(place);
   },
 
   // @desc Delete a place
   // @route DELETE /places/:id
   deletePlace: async (req: any, res: any) => {
+    const { id } = req.params;
+
+    if (!isUuid(id)) {
+      return res.status(400).json({ message: "Invalid place id" });
+    }
     const deletePlaceResult = await placeService.deletePlaceById(req.params.id);
+    if (!deletePlaceResult) {
+      return res.status(404).json({ message: "Place not found" });
+    }
     res.status(200).json({
       message: "Place deleted successfully",
-      place: deletePlaceResult[0],
+      place: deletePlaceResult,
     });
   },
 
-  // @desc Get all places
-  // @route GET /places
-  getAllPlaces: async (req: any, res: any) => {
+  // @desc Delete all places
+  // @route DELETE /places
+  deleteAllPlaces: async (req: any, res: any) => {
     await placeService.deleteAllPlaces();
     res.status(200).json({ message: "All places deleted successfully" });
   },

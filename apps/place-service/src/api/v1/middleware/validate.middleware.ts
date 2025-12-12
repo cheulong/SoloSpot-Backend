@@ -4,7 +4,9 @@ import { ZodObject } from "zod";
 export const validate =
   (schema: ZodObject<any>) => (req: any, res: any, next: any) => {
     try {
-      schema.parse(req.body);
+      console.log({req});
+      
+      schema.parse(req);
       next();
     } catch (error) {
       next(error);

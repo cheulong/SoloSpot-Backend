@@ -1,15 +1,18 @@
 import "dotenv/config";
 import express from "express";
-import { createPlacesRouter } from "./api/v1/routes/places";
-import { errorHandler } from "./api/v1/middleware/error";
-import { notFound } from "./api/v1/middleware/notFound";
+import { createPlacesRouter } from "./api/v1/routes/places.route";
+import { errorHandler } from "./api/v1/middleware/error.middleware";
+import { notFound } from "./api/v1/middleware/notFound.middleware";
 import morgan from "morgan";
 import cors from "cors";
 import helmet from "helmet";
 import { createPlaceService } from "./api/v1/services/place.service";
-import { setCache } from "./api/v1/middleware/cache";
+import { setCache } from "./api/v1/middleware/cache.middleware";
+import swaggerDocs from "./util/swagger";
 
-export default function (db: any) {
+
+
+export default function (db: any, port: number) {
   const app = express();
   app.use(setCache);
   app.use(express.json());
@@ -21,6 +24,17 @@ export default function (db: any) {
     })
   );
 
+/**
+ * @openapi
+ * /health:
+ *   get:
+ *     tags:
+ *       - Health
+ *     summary: Check if the server is healthy
+ *     responses:
+ *       200:
+ *         description: Server is healthy
+ */
   app.get("/health", (req, res) => {
     res.status(200).send("Place server is healthy.");
   });
@@ -29,8 +43,8 @@ export default function (db: any) {
 
   app.use("/places/v1", createPlacesRouter({ placeService }));
 
+  swaggerDocs(app, port);
   app.use(notFound);
   app.use(errorHandler);
-
   return app;
 }

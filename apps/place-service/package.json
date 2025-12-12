@@ -1,18 +1,23 @@
 {
   "name": "place-service",
+  "version": "0.0.1",
   "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
     "dev": "bun run --watch src/server.ts",
-    "test":"bun run vitest"
+    "test": "bun run vitest"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/js-yaml": "^4.0.9",
     "@types/morgan": "^1.9.10",
     "@types/supertest": "^6.0.3",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@types/yamljs": "^0.2.34",
     "drizzle-kit": "^0.31.8",
     "tsx": "^4.21.0"
   },
@@ -27,11 +32,15 @@
     "drizzle-zod": "^0.8.3",
     "express": "^5.2.1",
     "helmet": "^8.1.0",
+    "js-yaml": "^4.1.1",
     "morgan": "^1.10.1",
     "pg": "^8.16.3",
     "supertest": "^7.1.4",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "uuid": "^13.0.0",
     "vitest": "^4.0.15",
+    "yamljs": "^0.3.0",
     "zod": "^4.1.13"
   }
 }

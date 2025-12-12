@@ -1,6 +1,6 @@
 // seeds/01_insert_places.ts
 import { db } from "../index";
-import { placeTable } from "../schema/places";
+import { placeTable } from "../schema/places.schema";
 
 const restaurants = [
   { name: "The Golden Spoon" },

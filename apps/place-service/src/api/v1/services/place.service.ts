@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { placeTable } from "../db/schema/places";
+import { placeTable } from "../db/schema/places.schema";
 import type { PlaceService } from "./place.type";
 
 export const createPlaceService = (db: any): PlaceService => ({
@@ -15,9 +15,7 @@ export const createPlaceService = (db: any): PlaceService => ({
       .select()
       .from(placeTable)
       .where(eq(placeTable.id, id));
-    if (!place) {
-      throw new Error("Place not found");
-    }
+
     return place;
   },
   updatePlaceById: async (id: string, placeData: any) => {
@@ -26,9 +24,7 @@ export const createPlaceService = (db: any): PlaceService => ({
       .set(placeData)
       .where(eq(placeTable.id, id))
       .returning();
-    if (!place) {
-      throw new Error("Place not found");
-    }
+
     return place;
   },
   deletePlaceById: async (id: string) => {
@@ -36,13 +32,13 @@ export const createPlaceService = (db: any): PlaceService => ({
       .delete(placeTable)
       .where(eq(placeTable.id, id))
       .returning();
-    if (!place) {
-      throw new Error("Place not found");
-    }
+
     return place;
   },
   deleteAllPlaces: async () => {
-    const deletedPlaces = await db.delete(placeTable).returning({ deleted: placeTable.id });
+    const deletedPlaces = await db
+      .delete(placeTable)
+      .returning({ deleted: placeTable.id });
     return deletedPlaces;
   },
 });
