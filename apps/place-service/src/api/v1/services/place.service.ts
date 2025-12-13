@@ -1,44 +1,31 @@
-import { eq } from "drizzle-orm";
-import { placeTable } from "../db/schema/places.schema";
 import type { PlaceService } from "./place.type";
+import { createPlaceRepository } from "../repository/place.repository";
 
-export const createPlaceService = (db: any): PlaceService => ({
+export const createPlaceService = (db: any): PlaceService => {
+  const placeRepo = createPlaceRepository(db);
+  return {
   getAllPlaces: async () => {
-    return db.select().from(placeTable);
+    return placeRepo.getAll();
   },
   createPlace: async (placeData: any) => {
-    const [place] = await db.insert(placeTable).values(placeData).returning();
-    return place;
+    return placeRepo.create(placeData);
   },
   getPlaceById: async (id: string) => {
-    const [place] = await db
-      .select()
-      .from(placeTable)
-      .where(eq(placeTable.id, id));
-
+    const place = await placeRepo.getById(id);
+    if (!place) {
+      throw new Error(`Place with id ${id} not found`);
+    }
     return place;
   },
   updatePlaceById: async (id: string, placeData: any) => {
-    const [place] = await db
-      .update(placeTable)
-      .set(placeData)
-      .where(eq(placeTable.id, id))
-      .returning();
-
-    return place;
+    await placeRepo.getById(id);
+    return placeRepo.updateById(id, placeData);
   },
   deletePlaceById: async (id: string) => {
-    const [place] = await db
-      .delete(placeTable)
-      .where(eq(placeTable.id, id))
-      .returning();
-
-    return place;
+    await placeRepo.getById(id);
+    return placeRepo.deleteById(id);
   },
   deleteAllPlaces: async () => {
-    const deletedPlaces = await db
-      .delete(placeTable)
-      .returning({ deleted: placeTable.id });
-    return deletedPlaces;
+    return placeRepo.deleteAll();
   },
-});
+}};
